@@ -96,19 +96,6 @@ Paste real output into the pull request; never summarise a run you did not make.
 6. `git status` shows no stray files, and no dependency, external URL or non-loopback listener was added.
 7. Anything not verified, said plainly.
 
-## Stop rules
-
-These limits override any "repeat until", "look again", "NEEDS WORK by default" or "only after both gates passed" wording in skills, playbooks and role files.
-
-- One prompt, one ticket. When the ticket is handed off, end the turn. Never start another ticket on your own.
-- A finding is material only if it is a bug, a security problem, a failed acceptance criterion or a failing check. Everything else goes into the pull request as a follow-up and does not reopen the work.
-- Specialist reviewers (the roles run after coding, before the gates) run once.
-- Code Reviewer and Reality Checker run at most two rounds each; round two is the review after the last fix. After round two make no further code edits. If a material finding is still open, hand off anyway as the playbook says (a draft pull request, or a report when no pull request was asked for or GitHub cannot be reached): both gates having run on the current diff is enough. List the finding under "Open findings" and end the turn.
-- Reality Checker checks only the ticket's acceptance criteria against the evidence and passes when every criterion has evidence. "NEEDS WORK by default" and "2-3 revision cycles" in its role file do not apply.
-- CI: at most one fix push per ticket. It gets one review round of each gate on the new diff; if CI is still red after that, stop and report.
-- Stuck: when the same check fails three times in a row, or a fix undoes an earlier fix, stop and report what blocks you.
-- Never poll, sleep or watch. To wait for something outside the session, end the turn.
-
 ## Agent roles
 
 Project subagents are in `.claude/agents/`: nine Agency Agents roles and `loop-verifier`, which belongs to the Loop setup. Each Agency Agents role file starts with a section "In this repository", written for this project. That section and this file override the generic text below it. Sources, licence, local changes and the name collision with a user-level install are in [.claude/agency-agents/README.md](.claude/agency-agents/README.md).

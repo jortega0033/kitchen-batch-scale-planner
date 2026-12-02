@@ -6,7 +6,7 @@ Working instructions for this repository. Read this file first, then the documen
 
 An offline planner for a volunteer kitchen coordinator: enter recipes, scale them to target portions in capped batches, reconcile stock and pack sizes into a shopping report with exact fractions, save an immutable revision, restart, reopen and print the same result. Python 3.12 standard library and SQLite, `127.0.0.1` only, fictional recipes.
 
-**Only the scaffold exists, with no product behaviour.** The repository holds the plan, the delivery tooling, the runnable scaffold and the backlog in epic #1. Commands marked planned below do not work yet. Do not describe a planned thing as working, and do not claim a passing baseline: there is none.
+**Only the scaffold exists, with no product behaviour.** The repository holds the plan, the delivery tooling, the runnable scaffold and the backlog in epic #1. Commands marked planned below do not work yet. Do not describe a planned thing as working, and do not claim a product baseline: only the scaffold smoke tests pass.
 
 ## Sources of truth
 

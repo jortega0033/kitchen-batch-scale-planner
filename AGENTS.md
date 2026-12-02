@@ -4,9 +4,9 @@ The full repository instructions are in [CLAUDE.md](CLAUDE.md). This file repeat
 
 ## Status
 
-Nothing is implemented. The repository holds the plan (`docs/PROJECT-PLAN.md`), the delivery tooling and the backlog (epic #1). Python is installed on the owner's PC, so every command runs locally and in CI; record both. Chrome checks (KB-06) run on the owner's PC only.
+Only the scaffold exists, with no product behaviour. The repository holds the plan (`docs/PROJECT-PLAN.md`), the delivery tooling, the runnable scaffold and the backlog (epic #1). Python is installed on the owner's PC, so every command runs locally and in CI; record both. Chrome checks (KB-06) run on the owner's PC only.
 
-## Commands (planned; the scaffold makes the first ones real)
+## Commands (the tests, `--help` and `--version` are real (scaffold); `serve` is planned: #2 and #6)
 
 ```
 python -m unittest discover -s tests

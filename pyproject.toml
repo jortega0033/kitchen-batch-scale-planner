@@ -1,0 +1,7 @@
+[project]
+name = "kitchen-batch-scale-planner"
+version = "0.0.0"
+description = "Offline kitchen batch scale planner (standard library only)"
+requires-python = ">=3.12"
+dependencies = []
+license = "MIT"

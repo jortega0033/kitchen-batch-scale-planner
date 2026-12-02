@@ -1,6 +1,6 @@
 # Implementer map
 
-Status: **planned, not implemented.** This page maps the boundaries that [PROJECT-PLAN.md](PROJECT-PLAN.md) requires onto a module layout so that parallel tickets do not collide. It adds no requirement; the plan wins where they differ. The names are the orchestrator's proposal, fixed by the scaffold; a ticket that changes one corrects this page in the same pull request.
+Status: **only the scaffold exists (empty modules, no product behaviour); the rest is planned.** This page maps the boundaries that [PROJECT-PLAN.md](PROJECT-PLAN.md) requires onto a module layout so that parallel tickets do not collide. It adds no requirement; the plan wins where they differ. The names are the orchestrator's proposal, fixed by the scaffold; a ticket that changes one corrects this page in the same pull request.
 
 ## Planned module map
 
@@ -13,9 +13,10 @@ Status: **planned, not implemented.** This page maps the boundaries that [PROJEC
 | Revisions | `kitchen_batch/revisions.py` | SQLite schema, save transaction, save IDs, snapshots, load, diagnostics | #2 (first save), #6 |
 | HTTP | `kitchen_batch/server.py` | Loopback bind, request guards, routes, preview, save, load, static assets | #2, #6 |
 | Browser assets | `kitchen_batch/static/` | Catalog editor, plan form, batch and shopping tables, print view | #2, #6 |
+| Command line | `kitchen_batch/cli.py`, `kitchen_batch/__main__.py` | Argument parsing, `--help`, `--version`, `serve` (a stub in the scaffold) | scaffold; `serve` in #2 |
 | Test oracle | `tests/expected.py` | Fixture A and B tables of the plan as independent values | #3 to #7 |
 
-Dependency direction: `server` depends on `revisions`, `stock`, `batches` and `catalog`; `stock` and `batches` on `quantities`; `revisions` on `catalog`; `catalog` on `quantities`. `quantities` imports nothing from the package and nothing from HTTP or storage. `tests/expected.py` imports nothing from the package.
+Dependency direction: `server` depends on `revisions`, `stock`, `batches` and `catalog`; `stock` and `batches` on `quantities`; `cli` on `server`; `revisions` on `catalog`, `batches` and `stock` (the save transaction computes the report); `catalog` on `quantities`. `quantities` imports nothing from the package and nothing from HTTP or storage. `tests/expected.py` imports nothing from the package.
 
 ## Freeze points
 

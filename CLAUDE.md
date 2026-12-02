@@ -6,7 +6,7 @@ Working instructions for this repository. Read this file first, then the documen
 
 An offline planner for a volunteer kitchen coordinator: enter recipes, scale them to target portions in capped batches, reconcile stock and pack sizes into a shopping report with exact fractions, save an immutable revision, restart, reopen and print the same result. Python 3.12 standard library and SQLite, `127.0.0.1` only, fictional recipes.
 
-**Nothing is implemented yet.** The repository holds the plan, the delivery tooling and the backlog in epic #1. Commands marked planned below do not work yet. Do not describe a planned thing as working, and do not claim a passing baseline: there is none.
+**Only the scaffold exists, with no product behaviour.** The repository holds the plan, the delivery tooling, the runnable scaffold and the backlog in epic #1. Commands marked planned below do not work yet. Do not describe a planned thing as working, and do not claim a passing baseline: there is none.
 
 ## Sources of truth
 
@@ -39,9 +39,9 @@ Python 3.12 or 3.13. No install step is needed.
 
 | Purpose | Command | Status |
 |---|---|---|
-| Tests | `python -m unittest discover -s tests` | planned: real with the scaffold |
-| Help and version | `python -m kitchen_batch --help` | planned: real with the scaffold |
-| Run the app | `python -m kitchen_batch serve --port 8771 --data-dir ./data` | planned: #2 and #6 |
+| Tests | `python -m unittest discover -s tests` | real (scaffold) |
+| Help and version | `python -m kitchen_batch --help`, `--version` | real (scaffold) |
+| Run the app | `python -m kitchen_batch serve --port 8771 --data-dir ./data` | planned: #2 and #6 (`serve` is a stub that exits non-zero) |
 
 ## Architecture boundaries
 
